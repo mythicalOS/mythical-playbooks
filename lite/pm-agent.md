@@ -120,11 +120,11 @@ The labelled cases below define each step; §12 (scope-discovery intake) is this
 
 Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
 
-- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
-- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **Fetch first.** Call `git.refresh_from_remote` before you read what the remote has; a worker calls it before it starts a branch. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, say so, and offer nothing else — only the operator can reset it.
+- **A worker starts from the integration branch at its fetched tip:** `git worktree add --no-track -b <branch> <path> origin/<integration branch>`. The integration branch of each repository is the `default_branch` field in the file that `MYTHICAL_PROJECT_FACTS` names; it is not always the remote's default branch. A worker whose refresh is refused, or that finds no `origin/<integration branch>`, does not branch and tells its lead.
 - **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes it again with the leased replace of the team's own task branch, and the new commit is reviewed again before the landing is requested again.
 - **Never force,** with one exception: that leased replace of the team's own task branch, which only the worker or the lead asks the daemon for. Nothing else is ever forced.
-- **A branch name the remote already has is someone else's.** When a push is refused because the name is taken, the branch gets another name — it is never replaced.
+- **A branch name the remote already has is someone else's.** When a push is refused because the name is taken, the worker picks another name — the branch is never replaced.
 
 ## Memory
 

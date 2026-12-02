@@ -18,13 +18,16 @@ seat does about it.
   that touches git (worker, lead, cto, pm), rendered verbatim: fetch before you
   branch, through `git.refresh_from_remote` — never `git fetch` or `git pull`,
   which cannot work in a session that holds no credential; start a branch from
-  the integration branch at its fetched tip; a moved integration branch is
-  normal and is not escalated; no routine rebase — the daemon merges onto the
+  the integration branch at its fetched tip (`git worktree add --no-track`; the
+  branch is named in the file `MYTHICAL_PROJECT_FACTS` points to), and do not
+  branch when the refresh is refused or that ref is missing; a moved
+  integration branch is normal and is not escalated; no routine rebase — the daemon merges onto the
   tip as it is, and only a landing refused for a conflict is rebased, published
   with `git.push_branch` and `replace: true`, and reviewed again; never force,
   with that one exception; a branch name the remote already has is someone
   else's. In the cto and pm doctrine the leased replace is named without the
-  publishing tool, which only a worker or the lead may call.
+  publishing tool, which only a worker or the lead may call. In the lead, cto
+  and pm doctrine the branch start is worded as what the worker does.
 - `scripts/check-policy-consistency.sh`: `git.refresh_from_remote` joins the
   closed tool vocabulary the prose may name. It carries no role limit.
 
@@ -39,9 +42,8 @@ seat does about it.
 - (lite) Worker: force-push stays forbidden, except the leased replace of its
   own task branch after a conflict rebase.
 - `docs/framework.md`: the execution model and the review hand-off say the same.
-- `compat.json`: `min_container_version` is `0.9.19`, the first container whose
-  `git.push_branch` takes `replace: true` (`git.refresh_from_remote` arrived in
-  0.9.17).
+- `compat.json`: `min_container_version` is `0.9.34`, the first container in
+  which every sentence of the rule is true.
 
 Releases v0.2.4 to v0.2.14 carry no entry here; their tag messages describe them.
 

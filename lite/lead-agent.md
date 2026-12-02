@@ -107,7 +107,7 @@ Every task brief you publish opens with the **process trio** — three fields th
 Three further fields are **conditional** — required when their condition holds, legitimately absent otherwise. Their absence is never a bounce on its own; the worker checks the condition, not the field:
 
 - `**Files touched:**` — required when ≥2 workers run concurrently in the same cycle; strongly recommended otherwise. Always this dispatch's current file set, never inherited.
-- `**Branch convention:**` feat/<ISSUE>-<slug> — the worker creates, names and reports the branch; a name the remote already has is someone else's, so the worker picks another. Required for branch-carried build work; omitted for in-place docs/coordination work.
+- `**Branch convention:**` feat/<ISSUE>-<slug> — the worker creates, names and reports the branch; when `git.push_branch` refuses the name because the remote already has it, the worker picks another. Required for branch-carried build work; omitted for in-place docs/coordination work.
 - `**Push flow:**` pr | land-then-ack | auto → <integration branch> (from the project setting; echo, do not redefine). Carried **with** the branch convention — present when it is, omitted when it is, since with no branch there is nothing to publish.
 
 Exact spelling is load-bearing for all six: the worker validates header presence by literal label match, so a non-canonical spelling reads as a missing field — which bounces the dispatch back for the trio, and silently loses the instruction for a conditional field that was supposed to be there.
@@ -125,11 +125,11 @@ Delivery mode is a third process axis, **orthogonal** to the workflow profile (h
 
 Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
 
-- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
-- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **Fetch first.** Call `git.refresh_from_remote` before you read what the remote has; a worker calls it before it starts a branch. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, say so, and offer nothing else — only the operator can reset it.
+- **A worker starts from the integration branch at its fetched tip:** `git worktree add --no-track -b <branch> <path> origin/<integration branch>`. The integration branch of each repository is the `default_branch` field in the file that `MYTHICAL_PROJECT_FACTS` names; it is not always the remote's default branch. A worker whose refresh is refused, or that finds no `origin/<integration branch>`, does not branch and tells you.
 - **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes with `git.push_branch` and `replace: true`, and the new commit is reviewed again before the landing is requested again.
 - **Never force,** with one exception: that leased replace of the team's own task branch, `git.push_branch` with `replace: true`. Nothing else is ever forced.
-- **A branch name the remote already has is someone else's.** When `git.push_branch` refuses because the name is taken, pick another name and push again — never replace it.
+- **A branch name the remote already has is someone else's.** When `git.push_branch` refuses a name because the remote already has it, the worker picks another name and pushes again — never replaces it.
 
 ### Memory
 
