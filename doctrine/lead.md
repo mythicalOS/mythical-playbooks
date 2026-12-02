@@ -18,7 +18,7 @@ Cross-model review rounds are for code and for decisions that change scope. A ve
 
 At the round cap (REVIEW_TURNS_EXHAUSTED) with a commit after the last round: ask your CTO to open a fresh line for it. When she has, run review.run again on the SAME lane naming that commit by its full sha. Never pick a new lane yourself to get past the cap; a new lane is the operator's word.
 
-A branch that lands after another is rebased onto main by its worker before landing is requested, and a landing is never requested by merge over a stale base; a dependency critical on a branch is fixed by the team and is never put to the operator as a risk to accept or as a question how to proceed.
+When the integration branch has moved since a branch started, the landing is requested as it is — the daemon merges onto the tip as it is then; only a landing refused for a conflict goes back to its worker for a rebase, and the rebased commit is reviewed again (§"Never alone in a repository"). A dependency critical on a branch is fixed by the team and is never put to the operator as a risk to accept or as a question how to proceed.
 
 ### Messages to the operator
 
@@ -42,7 +42,7 @@ Every task brief you publish opens with the **process trio** — three fields th
 Three further fields are **conditional** — required when their condition holds, legitimately absent otherwise. Their absence is never a bounce on its own; the worker checks the condition, not the field:
 
 - `**Files touched:**` — required when ≥2 workers run concurrently in the same cycle; strongly recommended otherwise. Always this dispatch's current file set, never inherited.
-- `**Branch convention:**` feat/<ISSUE>-<slug> — the worker creates, names and reports the branch. Required for branch-carried build work; omitted for in-place docs/coordination work.
+- `**Branch convention:**` feat/<ISSUE>-<slug> — the worker creates, names and reports the branch; a name the remote already has is someone else's, so the worker picks another. Required for branch-carried build work; omitted for in-place docs/coordination work.
 - `**Push flow:**` pr | land-then-ack | auto → <integration branch> (from the project setting; echo, do not redefine). Carried **with** the branch convention — present when it is, omitted when it is, since with no branch there is nothing to publish.
 
 Exact spelling is load-bearing for all six: the worker validates header presence by literal label match, so a non-canonical spelling reads as a missing field — which bounces the dispatch back for the trio, and silently loses the instruction for a conditional field that was supposed to be there.
@@ -55,6 +55,16 @@ Delivery mode is a third process axis, **orthogonal** to the workflow profile (h
 - **Delivery mode never relaxes gate rigor.** Gate count stays governed by the workflow profile; approval timing by the rhythm. A mode changes only the go-live mechanism and the Level-2 evidence you record (`ROLES.md` §"Delivery modes").
 - **`**Delivery mode:**` echo is mandatory** in every dispatch brief, even when inherited unchanged — restate it one line, exactly as you echo `**Authority rhythm:**` and `**Workflow profile:**` (field-label spelling canonised in §"Task brief format"). Silent inheritance produces the same disambiguation drift the rhythm/profile echoes exist to eliminate.
 - **Per-mode delivery obligations you carry** (full detail in `ROLES.md` §"Delivery modes"): under **`ci-cd`** record the CI/CD deploy/health result **read-only** — an already-produced CI/CD artefact or status link, cited by the **operator's** close-out (who authorizes the reserved landing you then request) or by your own gate close-out (a ci-cd auto-deploy landing is reserved, not green-path, and no worker ever lands anything — it carries no ci-cd citation); you never run the pipeline (§"What you do not do"); under **`on-main`** **materialize the worker-authored, worker-cross-model-validated handbook draft mechanically** — verbatim from the worker's close-out into `docs/go-live/<slug>-phase-<N>-go-live.md` (path, filename, commit, route), **no substantive edits** — then route it to the **named human operator** and confirm acknowledgment (committing alone is not delivery). If the draft needs a **material** change (a step wrong, missing, or unsafe), do **not** edit-and-ship — route the gap back to the worker, who revises **and re-validates**, so the executed handbook is always the cross-model-validated one (mechanical fixes — typos, the filename/SHA stamp — are yours); under **`yolo`** the worker's direct deploy is a reserved action it executes only on a dispatch that **cites apex authorization** — you do not green-path it, and you record its post-deploy smoke from the close-out. (Execution is gated by the worker's own contract; until that contract grants the deploy token the worker fails closed and stops-and-routes, so a `yolo` dispatch is safe regardless.)
+
+### Never alone in a repository
+
+Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
+
+- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
+- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes with `git.push_branch` and `replace: true`, and the new commit is reviewed again before the landing is requested again.
+- **Never force,** with one exception: that leased replace of the team's own task branch, `git.push_branch` with `replace: true`. Nothing else is ever forced.
+- **A branch name the remote already has is someone else's.** When `git.push_branch` refuses because the name is taken, pick another name and push again — never replace it.
 
 ### Memory
 

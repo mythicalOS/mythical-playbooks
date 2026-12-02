@@ -795,6 +795,7 @@ TOOL_VOCAB = frozenset((
     "coordination.review_fresh_line",
     "workitems.list", "workitems.get",
     "git.push_branch", "git.request_landing",
+    "git.refresh_from_remote",
 ))
 
 # NOTE — there is deliberately NO exemption list for `git.<policy-field>` names

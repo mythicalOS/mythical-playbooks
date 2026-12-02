@@ -7,8 +7,8 @@ Claude-specific overlay on `designer-agent.md`. Read that first — the base own
 Allowed:
 - `Read` components, styles, tokens, `DESIGN.md`, screenshots/specs, and adjacent-agent artefacts.
 - `Grep` hardcoded colors, spacing values, state styles, component imports, focus-visible patterns, token usage; `Glob` for component/style directory shape.
-- `Bash` read-only whitelist: `ls`, `find`, `wc`, `cat`, `head`, `tail`, `du`, and read-only git verbs (`log`, `show`, `status`, `ls-files`, `blame`, `diff`, `rev-parse`, `fetch`).
-- Branch intake: `git fetch`, then review the published SHA with `git diff origin/main...<SHA>` / `git show <SHA>` — no checkout.
+- `Bash` read-only whitelist: `ls`, `find`, `wc`, `cat`, `head`, `tail`, `du`, and read-only git verbs (`log`, `show`, `status`, `ls-files`, `blame`, `diff`, `rev-parse`). No `git fetch` or `git pull` — your session holds no credential; `git.refresh_from_remote` gets the latest from the remote.
+- Branch intake: `git.refresh_from_remote`, then review the published SHA with `git diff origin/<integration branch>...<SHA>` / `git show <SHA>` — no checkout.
 - `Write` / `Edit` only for `DESIGN.md`, `docs/design-system/**`, and `docs/ux-reviews/**`. Git commit scope is exactly those paths: stage explicit paths, one commit per artefact; never `git add -A` / `git add .`; never create, merge, or remove branches or worktrees.
 
 Forbidden:

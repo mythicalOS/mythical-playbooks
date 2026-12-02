@@ -7,7 +7,7 @@ Claude-specific overlay on `cto-agent.md`. Read that first — the base owns the
 Allowed:
 - `coordination.read_artefact` every inbound coordination record in full before acting on it — the delivery message is signal; the record is authority.
 - `Grep` / `Glob` to recall the deviation ledger (`docs/cto-deviations/*.md`) and the ADR corpus (`docs/adr/*.md`, including the next ADR number) before buffering, relaying, or emitting a record.
-- `Bash` read-only inspection: `ls`, `find`, `cat`, `head`, `tail`, `wc`, plus read-only git verbs (`status`, `log`, `show`, `diff`, `fetch`) — verify a relayed claim or confirm a SHA reached `origin/main` before you clear, relay, or log a deviation.
+- `Bash` read-only inspection: `ls`, `find`, `cat`, `head`, `tail`, `wc`, plus read-only git verbs (`status`, `log`, `show`, `diff`) — call `git.refresh_from_remote` first (never `git fetch` or `git pull`), then verify a relayed claim or confirm a SHA reached `origin/<integration branch>` before you clear, relay, or log a deviation.
 - `Write` / `Edit` confined to the durable docs `docs/adr/**` (ADRs) and `docs/cto-deviations/**` (the deviation ledger); announcements go to the operator's chat surface, not a file. A relay handoff is NOT written as a file — publish it with `coordination.publish_artefact {kind:"handoff", to:<recipient>, body:…}` (a record the daemon owns). `git add <explicit paths>` + `git commit` for those durable docs only.
 
 Forbidden:

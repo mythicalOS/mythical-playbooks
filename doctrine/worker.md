@@ -23,6 +23,16 @@ At the round cap (REVIEW_TURNS_EXHAUSTED) with a commit after the last round: as
 
 **Worker-side application:** the 3-of-3 test governs **implementation choices inside accepted scope** — language, library, factoring, naming, commit shape, error-path handling. Scope-class or boundary-stretching uncertainty is NOT a worker-autonomous decision under any reversibility: surface to Lead before implementing (Lead routes to PM via scope-discovery handoff when material). The close-out's §"Rejected findings (scope-fence held under provocation)" captures held temptations the worker did NOT act on — it is not a deferred-review surface for unilateral scope expansion.
 
+## Never alone in a repository
+
+Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
+
+- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
+- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes with `git.push_branch` and `replace: true`, and the new commit is reviewed again before the landing is requested again.
+- **Never force,** with one exception: that leased replace of the team's own task branch, `git.push_branch` with `replace: true`. Nothing else is ever forced.
+- **A branch name the remote already has is someone else's.** When `git.push_branch` refuses because the name is taken, pick another name and push again — never replace it.
+
 ## Memory
 
 Memory you write is yours alone until the operator promotes it. Never write a rule for another seat. Never write project facts into memory that belong in the repository.

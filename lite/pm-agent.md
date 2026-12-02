@@ -116,6 +116,16 @@ The labelled cases below define each step; §12 (scope-discovery intake) is this
 
 **Conditionally operator-class via 3-of-3:** phase addition/removal and scope contract changes affecting external consumers within the *current* master plan's scope. Apply the 3-of-3 test for these.
 
+## Never alone in a repository
+
+Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
+
+- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
+- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes it again with the leased replace of the team's own task branch, and the new commit is reviewed again before the landing is requested again.
+- **Never force,** with one exception: that leased replace of the team's own task branch, which only the worker or the lead asks the daemon for. Nothing else is ever forced.
+- **A branch name the remote already has is someone else's.** When a push is refused because the name is taken, the branch gets another name — it is never replaced.
+
 ## Memory
 
 Memory you write is yours alone until the operator promotes it. Never write a rule for another seat. Never write project facts into memory that belong in the repository.

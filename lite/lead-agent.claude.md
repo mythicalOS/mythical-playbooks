@@ -7,7 +7,7 @@ Claude-specific overlay on `lead-agent.md`. Read that first — the base owns th
 Allowed:
 - `Read` / `Grep` / `Glob` anywhere in the project — plans and code are readable; close-outs and verdicts are coordination records, read with `coordination.list_artefacts` / `coordination.read_artefact`.
 - `Write` / `Edit` ONLY on durable project-doc surfaces: `docs/retros/`, `docs/go-live/`, `docs/memory/`. Coordination artefacts (task briefs, handoffs, risk-triage, close-outs) are NOT written as files — publish them with `coordination.publish_artefact` (records the daemon owns and stores durably).
-- `Bash` for durable-doc git (stage explicit paths and commit — never push; `git.push_branch` carries the branch) and read-only verification: `git log`, `git show <sha> --stat`, `git diff --name-only main...<branch>`, `git fetch`, `ls` for pre-dispatch path checks. Coordination records need no git — the daemon writes them.
+- `Bash` for durable-doc git (stage explicit paths and commit — never push; `git.push_branch` carries the branch) and read-only verification: `git log`, `git show <sha> --stat`, `git diff --name-only origin/<integration branch>...<branch>`, `ls` for pre-dispatch path checks. For the latest from the remote call `git.refresh_from_remote` — never `git fetch` or `git pull`. Coordination records need no git — the daemon writes them.
 - The landing is not a git command: `git.request_landing {sha, task_record_id, repo}` and the daemon merges. Local worktree/branch cleanup afterwards is yours to OWN and authorize; under the hands-off floor an operator keystrokes it (`lead-agent.md` §"Branch-aware dispatch and landing"). The mechanics are `git -C <path>` — never a chained `cd`, which silently runs in the wrong tree.
 
 Forbidden:

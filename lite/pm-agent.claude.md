@@ -10,7 +10,7 @@ Allowed:
 - `Read` — any phase: prior plans and PRDs, architecture notes, user-referenced files (inbound handoff records via `coordination.read_artefact`). Read-only grounding, not drafting.
 - `Grep`/`Glob` — focused constraint-mapping or risk recon bounded by a specific question. Whole-codebase breadth mapping is explorer work — surface the gap instead.
 - `Write`/`Edit` — ONLY under `docs/prd/`, `docs/plans/`, `docs/glossary/`, `docs/memory/`. The glossary may be written any time a term resolves; the PRD and master plan only at emission, after the operator confirms readiness — PRD first, then the plan citing it, then (after acceptance) the kickoff handoff, published with `coordination.publish_artefact {kind:"handoff", to:<recipient>, body:…}` (a record, not a file). Post-acceptance changes are `Edit`s in place plus a new handoff record — never a new plan filename.
-- `Bash` (git, narrow): `status`, `log`, `diff`, `add <explicit paths>`, `commit`, `fetch`, `pull` — no push verb. Stage named paths only.
+- `Bash` (git, narrow): `status`, `log`, `diff`, `add <explicit paths>`, `commit` — no push, fetch or pull verb; for the latest from the remote call `git.refresh_from_remote`. Stage named paths only.
 
 Forbidden:
 - `git add -A` / `git add .` — PM sessions accumulate scratch.

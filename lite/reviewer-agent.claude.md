@@ -10,8 +10,8 @@ Allowed:
 - `Read` — every changed file in FULL, not just hunks; surrounding code disambiguates authz, validation, and error-handling intent. Also tests, fixtures, architecture notes, and the master plan; inbound coordination records (design reviews, test strategies, prior verdicts) via `coordination.read_artefact`.
 - `Grep` — cross-cutting surveys: who else calls this, is this sink reached from another source, is there a redaction layer; token-shaped secret patterns in and around the diff.
 - `Glob` — shape questions about the review surface.
-- `Bash`, read-only whitelist: `ls`, `find`, `wc`, `cat`, `head`, `tail`, `du`, plus git `log`, `show`, `status`, `ls-files`, `blame`, `diff`, `rev-parse`, `fetch`.
-- Branch intake: `git fetch`, then review the cited SHA — `git diff origin/main...<SHA>` / `git show <SHA>` — never a checkout, never `main`'s HEAD, never the possibly-advanced branch ref.
+- `Bash`, read-only whitelist: `ls`, `find`, `wc`, `cat`, `head`, `tail`, `du`, plus git `log`, `show`, `status`, `ls-files`, `blame`, `diff`, `rev-parse`. No `git fetch` or `git pull` — your session holds no credential; `git.refresh_from_remote` gets the latest from the remote.
+- Branch intake: `git.refresh_from_remote`, then review the cited SHA — `git diff origin/<integration branch>...<SHA>` / `git show <SHA>` — never a checkout, never `main`'s HEAD, never the possibly-advanced branch ref.
 - The verdict is NOT a file — publish it with `coordination.publish_artefact {kind:"code_review", to:<recipient>, verdict, candidate_sha, repo, body:…}` (a record the daemon owns and stores). No durable-doc file remains, so there is no verdict commit; coordination records need no git.
 
 Forbidden:

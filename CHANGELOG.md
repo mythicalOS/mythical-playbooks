@@ -7,6 +7,44 @@ either variant can read what an upgrade brings. The format follows
 [Keep a Changelog](https://keepachangelog.com/) conventions, trimmed to what a
 content set needs.
 
+## v0.2.15 — 2026-12-02
+
+**Never alone in a repository.** Others commit to a project's repository at any
+time — people, other teams, other containers — and the playbooks now say what a
+seat does about it.
+
+### Added
+- (lite) A section "Never alone in a repository" in the doctrine of every role
+  that touches git (worker, lead, cto, pm), rendered verbatim: fetch before you
+  branch, through `git.refresh_from_remote` — never `git fetch` or `git pull`,
+  which cannot work in a session that holds no credential; start a branch from
+  the integration branch at its fetched tip; a moved integration branch is
+  normal and is not escalated; no routine rebase — the daemon merges onto the
+  tip as it is, and only a landing refused for a conflict is rebased, published
+  with `git.push_branch` and `replace: true`, and reviewed again; never force,
+  with that one exception; a branch name the remote already has is someone
+  else's. In the cto and pm doctrine the leased replace is named without the
+  publishing tool, which only a worker or the lead may call.
+- `scripts/check-policy-consistency.sh`: `git.refresh_from_remote` joins the
+  closed tool vocabulary the prose may name. It carries no role limit.
+
+### Changed
+- (lite) Lead and CTO: the sentence that had a worker rebase onto main before
+  every landing, and forbade a landing over a stale base, is replaced by the
+  rule above. The lead's branch convention says a taken name is someone else's.
+- (lite) The Claude overlays drop `git fetch` / `git pull` from every command
+  list and call `git.refresh_from_remote` instead; the gate roles' intake diff
+  and the lead's and CTO's checks read `origin/<integration branch>`, not
+  `origin/main`; the worker's `git worktree add` names its start point.
+- (lite) Worker: force-push stays forbidden, except the leased replace of its
+  own task branch after a conflict rebase.
+- `docs/framework.md`: the execution model and the review hand-off say the same.
+- `compat.json`: `min_container_version` is `0.9.19`, the first container whose
+  `git.push_branch` takes `replace: true` (`git.refresh_from_remote` arrived in
+  0.9.17).
+
+Releases v0.2.4 to v0.2.14 carry no entry here; their tag messages describe them.
+
 ## v0.2.3 — 2026-10-08
 
 **Messages to the operator read as messages to a person.**

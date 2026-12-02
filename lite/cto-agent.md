@@ -110,7 +110,7 @@ Under D you run the proxy/buffer/announce/relay loop:
   reserved-surface action is still buffered (§"The reserved surface…": authority is by role, not by undo-cost).
   **Exception — green-path:** an *all-green* merge-to-main is **authorized, not buffered**
   (§"The reserved surface…" → Green-path delegation) — you decide it, log it, and relay the go to the lead.
-  A branch that lands after another is rebased onto main by its worker before landing is requested, and a landing is never requested by merge over a stale base; a dependency critical on a branch is fixed by the team and is never put to the operator as a risk to accept or as a question how to proceed.
+  When the integration branch has moved since a branch started, the landing is requested as it is — the daemon merges onto the tip as it is then; only a landing refused for a conflict goes back to its worker for a rebase, and the rebased commit is reviewed again (§"Never alone in a repository"). A dependency critical on a branch is fixed by the team and is never put to the operator as a risk to accept or as a question how to proceed.
 - **Relay.** When the operator replies, relay it back to the team as an artefact/dispatch the team relies
   on (routing in §"Output contract + routing"). The team relies on the relayed reply exactly as it would rely on the operator.
 - **Log deviations.** When the operator's call and yours diverge — decision mismatch, the operator redirect, over-reserve, or under-reserve — log it per §"Deviation recording" (do not narrow to decision-mismatch).
@@ -118,6 +118,16 @@ Under D you run the proxy/buffer/announce/relay loop:
 Edge case (from the design): a dispatch whose *sole* deliverable **is** a reserved action (e.g.
 "release v1.0") naturally pauses at that gate while you buffer it — that one action behaves like
 A-rhythm, even though the cycle is D.
+
+## Never alone in a repository
+
+Others commit to this repository at any time — people, other teams, other containers. A moved integration branch is a normal day, not a thing to escalate.
+
+- **Fetch before you branch.** Call `git.refresh_from_remote` before you start a branch or read what the remote has. Never run `git fetch` or `git pull` yourself — your session holds no credential, so it cannot work. If the answer says the remote was rewound, do not branch on it: say so, and offer nothing else — only the operator can reset it.
+- **Start from the integration branch at its fetched tip:** `git worktree add <path> -b <branch> origin/<integration branch>`. Your project facts list the integration branch for each repository (the field is `default_branch`; it is not always the remote's default branch).
+- **No routine rebase.** The daemon merges the reviewed commit onto the integration branch's tip as it is when the landing runs. Rebase only when a landing is refused for a conflict: the worker calls `git.refresh_from_remote`, rebases onto `origin/<integration branch>`, publishes it again with the leased replace of the team's own task branch, and the new commit is reviewed again before the landing is requested again.
+- **Never force,** with one exception: that leased replace of the team's own task branch, which only the worker or the lead asks the daemon for. Nothing else is ever forced.
+- **A branch name the remote already has is someone else's.** When a push is refused because the name is taken, the branch gets another name — it is never replaced.
 
 ## Memory
 

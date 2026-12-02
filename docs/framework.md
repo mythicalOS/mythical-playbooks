@@ -84,12 +84,17 @@ release authority must land back in the lead's record trail before it binds.
 ## Execution model — parallel-by-default branch isolation
 
 Build work is parallel-by-default. Each worker runs in a **dedicated git worktree** on a **feature
-branch it creates and names** (`feat/<ISSUE>-<slug>`). Isolation is by construction: a separate
+branch it creates and names** (`feat/<ISSUE>-<slug>`), started from the integration branch at its
+fetched tip. Others commit to the repository at any time, so a moved integration branch is normal:
+the daemon merges onto the tip as it is, and only a landing refused for a conflict is rebased (and
+reviewed again). Isolation is by construction: a separate
 `.git` index and `HEAD` per worktree, so concurrent workers cannot collide.
 
 **No agent writes to the remote — nothing an agent runs pushes, lands, or otherwise changes remote
 state. The daemon is the only git egress**, on every lane and under every authority rhythm. Reading
-is not egress: a review role fetches the branch it is reviewing, and that changes nothing.
+is not egress: a review role reads the commit it is reviewing, and that changes nothing. No agent
+runs `git fetch` or `git pull` — it holds no credential; `git.refresh_from_remote` asks the daemon to
+get the latest from the remote.
 A worker commits locally — a local commit reaches no shared state, so it is
 authorized by the dispatch itself and is never held for an approval — and then *asks* the daemon to
 publish the branch: `git.push_branch {repo, branch, sha}`, naming the exact commit id. The lead may
@@ -103,9 +108,9 @@ The hand-off is branch-addressed:
   close-out record naming that commit — its required `Branch: <name> @ <SHA>` field — and only then
   asks for the branch publication, when the active rhythm permits it. The close-out is never held
   for a rhythm; the publication is. Under a rhythm that defers it, the close-out truthfully names a
-  committed but unpublished SHA, and the gate chain fetches that SHA once the branch is published.
-- **Review roles** `git fetch` that branch and review against that SHA — a real diff, never a prose
-  apply-spec — and publish their verdicts as records naming the same SHA.
+  committed but unpublished SHA, and the gate chain reviews that SHA once the branch is published.
+- **Review roles** call `git.refresh_from_remote` and review that SHA against the integration
+  branch (`git diff origin/<integration branch>...<SHA>`) — a real diff, never a prose apply-spec — and publish their verdicts as records naming the same SHA.
 - **Lead** verifies every verdict cites that SHA, then **requests the landing**:
   `git.request_landing {sha, task_record_id, repo}`. It owns and serializes landings; it performs
   none. There is no merge agent.
