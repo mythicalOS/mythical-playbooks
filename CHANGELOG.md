@@ -7,6 +7,19 @@ either variant can read what an upgrade brings. The format follows
 [Keep a Changelog](https://keepachangelog.com/) conventions, trimmed to what a
 content set needs.
 
+## v0.2.16 — 2026-12-09
+
+**A close-out names its commit where BROKKR reads it.**
+
+### Changed
+- (lite) Worker: the close-out is shown in its call form,
+  `coordination.publish_artefact {kind:"closeout", to:<lead>, re:<task id>, repo, branch, head_sha:<the finished commit>, body}`;
+  the finished commit goes in `head_sha`, the one field BROKKR reads it from,
+  and `candidate_sha` is for review verdicts.
+- (lite) Lead: under the process "the operator accepts", the lead does not ask
+  for the landing; BROKKR lands an accepted result by itself once its gates
+  have passed, and tells the lead.
+
 ## v0.2.15 — 2026-12-02
 
 **Never alone in a repository.** Others commit to a project's repository at any
