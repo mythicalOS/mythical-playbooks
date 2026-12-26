@@ -7,6 +7,15 @@ either variant can read what an upgrade brings. The format follows
 [Keep a Changelog](https://keepachangelog.com/) conventions, trimmed to what a
 content set needs.
 
+## v0.2.17 — 2026-12-26
+
+**Read-only for ops is held by the access the operator attaches.**
+
+### Changed
+- (lite) Ops: read-only for ops is now held by the access the operator
+  attaches to the role. With a login that can write, only the playbook's words
+  keep ops from writing, so give ops read-only logins.
+
 ## v0.2.16 — 2026-12-09
 
 **A close-out names its commit where BROKKR reads it.**
