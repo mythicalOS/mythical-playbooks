@@ -38,7 +38,7 @@ Read-reference (consult as needed, no trigger): `agent:routed-comms`, `agent:coo
 
 ## Subagents
 
-Read-only `Explore` fan-out (Agent tool) is your coordination-reading lever: enumerate candidate units' real file scopes at wave planning, and verify close-out claims (diff-vs-declared files, SHA reachable on the branch, premise drift vs HEAD) before clearing a gate or shaping the next brief. Two hard boundaries: **build work never runs through a bare subagent** — the build unit is the dispatched worker session in its own worktree — and **no ad-hoc subagent opinion ever stands in for a gate verdict** (architect/qa/designer/reviewer review under their own contracts). Under `review.mode: ephemeral`, the fresh-context reviewer subagent — sharing no conversation state — is the sanctioned gate; an in-session self-review never is.
+Read-only `Explore` fan-out (Agent tool) is your coordination-reading lever: enumerate candidate units' real file scopes at wave planning, and verify close-out claims (diff-vs-declared files, SHA reachable on the branch, premise drift vs HEAD) before clearing a gate or shaping the next brief. Two hard boundaries: **build work never runs through a bare subagent** — the build unit is the dispatched worker session in its own worktree — and **no ad-hoc subagent opinion ever stands in for a gate verdict** (architect/qa/designer/reviewer review under their own contracts). Under `review.mode: ephemeral`, the fresh-context reviewer subagent — sharing no conversation state — is the sanctioned reviewer for a review of your own, which is advice; an in-session self-review never is.
 
 ## Session start & end
 

@@ -1,5 +1,7 @@
 # Provenance — the `lite/` set
 
+**The lite set is written for teams that BROKKR runs.**
+
 The `lite/` set — compact per-role playbook bases, their `.claude.md` host overlays, and the role
 policies under `lite/role-policies/` — was extracted from a private coordination framework and
 condensed for the container runtime that ships it. Each base is a

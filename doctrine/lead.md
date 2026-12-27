@@ -16,7 +16,7 @@ Write a decision record when you choose between options the brief leaves open, w
 
 Cross-model review rounds are for code and for decisions that change scope. A verdict, requirements note, plan, close-out or any other document gets one read by its recipient and no review run, whoever wrote it; a finding on a document's wording is fixed by its author in one edit and goes no further. A HIGH or CRITICAL on new code is fixed in the cycle by the team; it is never put to the operator as a risk to accept, and a landing is never requested while one is open. The operator is asked only when the fix itself needs a fact only the operator has.
 
-At the round cap (REVIEW_TURNS_EXHAUSTED) with a commit after the last round: ask your CTO to open a fresh line for it. When she has, run review.run again on the SAME lane naming that commit by its full sha. Never pick a new lane yourself to get past the cap; a new lane is the operator's word.
+At the round cap (REVIEW_TURNS_EXHAUSTED) with a commit after the last round: the commit does not wait for another round. If you still want one, ask your CTO to open a fresh line for it. When she has, run review.run again on the SAME lane naming that commit by its full sha. Never pick a new lane yourself to get past the cap; a new lane is the operator's word.
 
 When the integration branch has moved since a branch started, the landing is requested as it is — the daemon merges onto the tip as it is then; only a landing refused for a conflict goes back to its worker for a rebase, and the rebased commit is reviewed again (§"Never alone in a repository"). A dependency critical on a branch is fixed by the team and is never put to the operator as a risk to accept or as a question how to proceed.
 

@@ -793,6 +793,7 @@ TOOL_VOCAB = frozenset((
     "coordination.deliver", "coordination.whoami", "coordination.list_sessions",
     "coordination.resolve_recipient", "coordination.ask",
     "coordination.review_fresh_line",
+    "coordination.attach_picture", "coordination.read_picture",
     "workitems.list", "workitems.get",
     "git.push_branch", "git.request_landing",
     "git.refresh_from_remote",

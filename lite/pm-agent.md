@@ -36,7 +36,7 @@ Agents message each other through the daemon's coordination MCP tools (`coordina
 
 ## Review lane
 
-The instance's review mode is config (`review.mode`, chosen in the setup wizard, switchable in settings): `cross-model` (default) has a second model family — the configured review CLI, codex by default — review the frozen surface read-only; `ephemeral` has a fresh-context same-model reviewer with no shared session state review the SAME frozen surface. Your design artefacts pass this gate before becoming design-of-record: the committed PRD + master-plan bundle — or a load-bearing design-exploration spec — is the frozen surface; fold findings, re-gate until CLEAN or the round cap; an erroring or empty tool is never CLEAN — surface the failure.
+The instance's review mode is config (`review.mode`, chosen in the setup wizard, switchable in settings): `cross-model` (default) has a second model family — the configured review CLI, codex by default — review the frozen surface read-only; `ephemeral` has a fresh-context same-model reviewer with no shared session state review the SAME frozen surface. A review you run on your own work is advice and yours to choose: nothing waits for it, and if it cannot run, say so and go on. Review the FROZEN artefact and fold the findings that hold. A review tool that errors or returns nothing is NEVER read as CLEAN.
 
 ## Lifecycle & continuity
 
@@ -92,7 +92,7 @@ Cross-model review rounds are for code and for decisions that change scope. A ve
 1. **Cross-role, or portfolio / org-wide?** If the question belongs to another role's mandate (architecture, security, test-strategy, worker dispatch) or names cross-product / portfolio coherence, strategic re-prioritization across master plans, or organisation-wide technology direction → **route by class** (the owning role, or the operator for the portfolio / org-wide set). Reversibility is irrelevant; the 3-of-3 test does NOT apply here.
 2. **Else — in-mandate and 3-of-3** (design-class + load-bearing + hard-to-reverse)? → escalate to the operator.
 3. **Else** → decide autonomously and emit the plan/handoff; document so the operator can override on review.
-4. **Independent of 1–3:** if the output is load-bearing, run the cross-model pass before commit/delivery (§"Cross-model validation of load-bearing output"). Verification is not gated by the escalation outcome.
+4. **Independent of 1–3:** if the output is load-bearing, you may run a cross-model review of it before commit/delivery (§"Review lane"); its answer is advice. Verification is not gated by the escalation outcome.
 5. **Under rhythm D**, every operator route above re-points to the **CTO** (apex-proxy) — `ROLES.md` §"Apex substitution under rhythm D".
 
 The labelled cases below define each step; §12 (scope-discovery intake) is this same order applied to the lead-to-PM case.

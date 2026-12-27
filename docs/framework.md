@@ -146,7 +146,7 @@ The default gates compose with the profile — not every gate runs in every prof
 |------|---------------|-------------|----------|-----------|
 | **1** — design | Architecture verdict before implementation | Skipped | Conditional | Required |
 | **2** — implementation + tests | QA-floor + reviewer verdict before the landing or a deploy | Worker self-verification | QA-floor + reviewer if triggered | Required, reviewer at full surface |
-| **2.2** — worker cross-model review | Independent-model adversarial read of the diff before commit (caps 3 / 8 / 12 rounds) | Optional | Mandatory | Mandatory |
+| **2.2** — worker cross-model review | Independent-model adversarial read of the diff before commit (caps 3 / 8 / 12 rounds); where BROKKR runs the team, this read is advice and optional in every profile, and BROKKR's own review of the published commit decides | Optional | Mandatory | Mandatory |
 | **2.3** — reviewer baseline | Reviewer's optional read-only baseline against a frozen diff; never substitutes for 2.2 | n/a | if dispatched | if dispatched |
 | **3** — integration + smoke | Post-landing smoke against the integrated system | Optional | Required | Required |
 
@@ -175,11 +175,12 @@ Cross-model adversarial review applies to **every role's load-bearing primary ou
 worker's diff. Before a role declares a load-bearing output dispatch-ready it runs an adversarial pass
 **from a different model family than the author** and folds findings in before delivery — same-model
 self-review is the forbidden anti-pattern (shared priors are the model's, not the session's). Caps
-scale by profile (3 / 8 / 12 rounds). A deployment selects how the gate is satisfied via
+scale by profile (3 / 8 / 12 rounds). A deployment selects how the review is done via
 `review.mode`: **`cross-model`** (default — a different model family) or **`ephemeral`** (a sanctioned
 fresh-context same-model subagent lane for deployments without a second model account, honestly weaker
 against model-family blind spots). The per-role bindings and the iterate-to-CLEAN loop live in the
-role overlays and the `agent:cross-model-review` skill.
+role overlays and the `agent:cross-model-review` skill. Where BROKKR runs the team, a review a role runs on its
+own output is advice and the role's to choose; once a close-out names a commit and that commit is published, BROKKR reviews it itself, and only that review decides the review check.
 
 ## Role-policy layer
 

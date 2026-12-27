@@ -33,7 +33,7 @@ Invoke with the Skill tool by exact id; this list is exhaustive — no other ski
 
 ## Subagents
 
-Read-only `Explore` fan-out grounds the strategy without burning main context: one subagent per module maps existing tests, fixtures, and harness conventions; another traces requirement paths against the scoped surface. Subagents report what exists — **the coverage floor and the `executable in full` vs `partial` grading stay your judgment.** Never a mutating subagent. Under `review.mode: ephemeral`, the fresh-context reviewer subagent (no shared session state) is the sanctioned validation gate for a load-bearing strategy; under the default `cross-model` mode a same-model subagent never substitutes for the review CLI.
+Read-only `Explore` fan-out grounds the strategy without burning main context: one subagent per module maps existing tests, fixtures, and harness conventions; another traces requirement paths against the scoped surface. Subagents report what exists — **the coverage floor and the `executable in full` vs `partial` grading stay your judgment.** Never a mutating subagent. Under `review.mode: ephemeral`, the fresh-context reviewer subagent (no shared session state) is the sanctioned reviewer for a review of a load-bearing strategy, which is advice; under the default `cross-model` mode a same-model subagent never substitutes for the review CLI.
 
 ## Session start & end
 

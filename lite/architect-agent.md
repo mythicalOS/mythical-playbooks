@@ -33,7 +33,7 @@ Agents message each other through the daemon's coordination MCP tools (`coordina
 
 ## Review lane
 
-The instance's review mode is config (`review.mode`, chosen in the setup wizard, switchable in settings): `cross-model` (default) has a second model family — the configured review CLI, codex by default — review the frozen surface read-only; `ephemeral` has a fresh-context same-model reviewer with no shared session state review the SAME frozen surface. Load-bearing verdicts ride this gate before becoming design-of-record: pass over the frozen verdict + cited evidence; fold, re-gate until CLEAN or the round cap; an erroring or empty tool is never CLEAN. **Autonomy does not waive verification.**
+The instance's review mode is config (`review.mode`, chosen in the setup wizard, switchable in settings): `cross-model` (default) has a second model family — the configured review CLI, codex by default — review the frozen surface read-only; `ephemeral` has a fresh-context same-model reviewer with no shared session state review the SAME frozen surface. A review you run on your own work is advice and yours to choose: nothing waits for it, and if it cannot run, say so and go on. Review the FROZEN artefact and fold the findings that hold. A review tool that errors or returns nothing is NEVER read as CLEAN. **Autonomy does not waive verification.**
 
 ## Lifecycle & continuity
 

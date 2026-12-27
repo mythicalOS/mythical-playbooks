@@ -7,6 +7,35 @@ either variant can read what an upgrade brings. The format follows
 [Keep a Changelog](https://keepachangelog.com/) conventions, trimmed to what a
 content set needs.
 
+## v0.2.18 — YYYY-MM-DD
+
+**BROKKR runs the review that decides.** Once a close-out names a commit and
+that commit is published, BROKKR reviews it itself, and that review decides the
+review check. A review an agent runs is advice.
+
+### Changed
+- (lite) The set now says that it is written for teams that BROKKR runs.
+- (lite) Worker, lead, reviewer: nobody re-gates until CLEAN. A worker whose own
+  review cannot run or caps out delivers its close-out and says so.
+- (lite) CTO, PM, architect, QA, designer: a review of their own work is advice,
+  is theirs to choose, and holds nothing up.
+- (lite) Worker, lead, CTO: a commit does not wait for a fresh review line.
+- (lite) Ops: a sweep still ends after delivery, but ops waits for access or
+  scope it has asked for.
+- `ROLES.md` and `docs/framework.md`: where BROKKR runs the team, its own review
+  decides and a role's review is advice. Without BROKKR, their review rules are
+  as before.
+- `scripts/check-policy-consistency.sh`: `coordination.attach_picture` and
+  `coordination.read_picture` join the closed tool vocabulary.
+- `compat.json`: `min_container_version` is `0.9.40`, the first container in
+  which every sentence of the rule is true.
+
+### Added
+- (lite) Worker: when its tools include a headless browser, it draws the pages
+  it built and attaches the pictures to its close-out.
+- (lite) Reviewer and designer: they look at the pictures on a record with
+  `coordination.read_picture`.
+
 ## v0.2.17 — 2026-12-26
 
 **Read-only for ops is held by the access the operator attaches.**

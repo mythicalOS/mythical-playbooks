@@ -325,7 +325,7 @@ Full A/B/C/D semantics: §"Authority rhythms" above (canonical). This section st
 - **Green-path delegation (D only).** An *all-green* merge-to-main is the one reserved item the CTO **authorizes itself, not buffers**: the CTO decides + logs + relays the go to the lead, and the lead requests the landing the daemon performs. No agent pushes and no operator confirmation stands in the way — the daemon is the only git egress, so there is no harness push-approval left to grant or bypass. The carve-out is **merge-to-main only**. Eligibility — **ALL** must hold:
   - every required gate cleared;
   - reviewer **0 CRITICAL / 0 HIGH** outstanding;
-  - cross-model **CLEAN**;
+  - cross-model **CLEAN** (where BROKKR runs the team, that is BROKKR's own review of the commit);
   - no architect `reject` / `re-scope` anywhere in the cycle;
   - no contested / disputed gate in the cycle's history;
   - **not strategically significant** — test: if it touches public commitments, master-plan locked decisions, or sits adjacent to the reserved surface, it is NOT green-path-eligible.
@@ -445,7 +445,7 @@ Generated from `role-policies/*.policy.json` — do not hand-edit; regenerate wi
 
 **Level 1 ("landed") is encoded as the three instances below** — the ways an output becomes real to its counterpart — each the same shape (**"X does not waive Y"**). **Level 2 ("shipped") is the delivery-mode end-state, owned by the lead** (§"Delivery modes"; the per-role table's *Ship* column). The three Level-1 instances:
 
-- **Verify** — a load-bearing output is not done until it is cross-model-validated. *Autonomy / reversibility does not waive verification.* (each role's §"Cross-model validation of load-bearing output"; worker Gate 2.2; reviewer Gate 2.3.)
+- **Verify** — a load-bearing output is not done until it is cross-model-validated. *Autonomy / reversibility does not waive verification.* (each role's §"Cross-model validation of load-bearing output"; worker Gate 2.2; reviewer Gate 2.3.) Where BROKKR runs the team, a review a role runs on its own output is advice and the role's to choose (the go-live handbook keeps its review), and once a close-out names a commit and that commit is published, BROKKR reviews it itself, and only that review decides the review check.
 - **Reach** — an artefact is not delivered until it reaches the recipient who must act on it. *Producing it — or reporting it to a non-recipient in chat — does not waive delivering it.* (the review-role output routing notes + the publish-then-`coordination.deliver` convention; shared operational mechanics in `docs/protocols/routing-and-authority.md`.) **This covers clarification / bounce / needs-info artefacts too, not only primary outputs:** when the dispatcher is a routed (idle) agent session, a malformed-brief bounce, ambiguous-path question, missing-intent intake, or scope-boundary clarification must be a published record addressed to that session and delivered to it — a chat-only "ask the dispatcher" reaches no idle session and silently becomes a **user-mediated relay**. Only a **operator-direct** dispatcher (present in chat) may receive a chat clarification; otherwise chat may carry a *pointer* to the routed artefact, never the payload.
 - **Notify-on-change** — a post-delivery change is not done until the verifier is notified. *Requester-authorization does not waive verifier-notification.* (worker §"Post-close-out changes require a routed addendum".)
 

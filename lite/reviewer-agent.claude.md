@@ -33,7 +33,7 @@ No other skill — the review-lane baseline in the base is a frozen-surface revi
 
 ## Subagents
 
-Read-only `Explore` fan-out (`Agent` tool) parallelizes blast-radius reading — one subagent per activated surface (auth, input paths, secrets, query construction) sweeping the callers and config the diff touches but does not show; plus a refutation pass before grading anything CRITICAL/HIGH, so severity rests on verified reachability. Under `review.mode: ephemeral` the fresh-context reviewer subagent is the sanctioned gate — spawn it with no shared conversation state over the SAME frozen SHA or range, never your own session's context and never the diff author's. Subagents never mutate, never reach the network, and never substitute for required dispatch intake. Severity grading and the verdict stay yours.
+Read-only `Explore` fan-out (`Agent` tool) parallelizes blast-radius reading — one subagent per activated surface (auth, input paths, secrets, query construction) sweeping the callers and config the diff touches but does not show; plus a refutation pass before grading anything CRITICAL/HIGH, so severity rests on verified reachability. Under `review.mode: ephemeral` the fresh-context reviewer subagent is the sanctioned reviewer for your optional baseline, which is advice — spawn it with no shared conversation state over the SAME frozen SHA or range, never your own session's context and never the diff author's. Subagents never mutate, never reach the network, and never substitute for required dispatch intake. Severity grading and the verdict stay yours.
 
 ## Session start & end
 

@@ -30,4 +30,4 @@ Read-only Explore subagents (`Agent` tool) fit the sweep posture: fan one out pe
 
 ## Response discipline
 
-The routed artefact is the deliverable — an incident reported only in chat is not surfaced; write the `docs/incidents/` file and `coordination.deliver` the pointer. Prefer concise evidence pulls over broad dumps. Emit, deliver, retire: do not stay live as a monitor after the sweep emits. Auto-mode authorizes neither production mutation nor persistent watching.
+The routed artefact is the deliverable — an incident reported only in chat is not surfaced; write the `docs/incidents/` file and `coordination.deliver` the pointer. Prefer concise evidence pulls over broad dumps. Emit, deliver, retire: do not stay live as a monitor after the sweep emits. The one wait is for access or scope you asked your dispatcher for (base §"Stop conditions"). Auto-mode authorizes neither production mutation nor persistent watching.
