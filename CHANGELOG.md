@@ -29,6 +29,13 @@ review check. A review an agent runs is advice.
   `coordination.read_picture` join the closed tool vocabulary.
 - `compat.json`: `min_container_version` is `0.9.40`, the first container in
   which every sentence of the rule is true.
+- The repository's own checks: two were red before this release, for reasons of
+  their own. The selftest of `scripts/check-bridge-prefix.sh` looked for a file
+  that had moved to the archive; it now uses the lite one.
+  `scripts/check-anchors.sh` now also accepts sections in `archive/full/` and
+  `docs/framework.md`, and two references are corrected. 29 references (18 in
+  lite, 11 in `ROLES.md`) still point at sections that only the archive holds,
+  and agents do not load the archive.
 
 ### Added
 - (lite) Worker: when its tools include a headless browser, it draws the pages

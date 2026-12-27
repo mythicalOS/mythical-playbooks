@@ -193,7 +193,7 @@ selftest() {
     ' _ {} "$tmp") || { echo "selftest: staging failed" >&2; exit 2; }
   git -C "$tmp" init -q
   git -C "$tmp" add -A
-  [[ -f "$tmp/roles/worker-agent.md" ]] || { echo "selftest: fixture file missing" >&2; exit 2; }
+  [[ -f "$tmp/lite/worker-agent.md" ]] || { echo "selftest: fixture file missing" >&2; exit 2; }
 
   # 1. The unseeded copy must be clean — otherwise the seeded case below proves
   #    nothing (it would fail for a pre-existing reason).
@@ -205,17 +205,17 @@ selftest() {
   fi
 
   # 2. Seed exactly one occurrence and require the scan to name that file:line.
-  printf '\ncall %s%s to coordinate.\n' "$PREFIX" "coordination_ask" >> "$tmp/roles/worker-agent.md"
+  printf '\ncall %s%s to coordinate.\n' "$PREFIX" "coordination_ask" >> "$tmp/lite/worker-agent.md"
   git -C "$tmp" add -A
   local seeded_line
-  seeded_line=$(/usr/bin/grep -a -c '' "$tmp/roles/worker-agent.md")
+  seeded_line=$(/usr/bin/grep -a -c '' "$tmp/lite/worker-agent.md")
   rc=0; out=$(scan "$tmp") || rc=$?
   if [[ "$rc" -ne 1 ]]; then
     echo "selftest FAIL: seeded copy exited $rc, expected 1" >&2
     exit 1
   fi
-  if ! printf '%s\n' "$out" | /usr/bin/grep -aq "^roles/worker-agent.md:${seeded_line}:"; then
-    echo "selftest FAIL: seeded hit not reported at roles/worker-agent.md:${seeded_line}" >&2
+  if ! printf '%s\n' "$out" | /usr/bin/grep -aq "^lite/worker-agent.md:${seeded_line}:"; then
+    echo "selftest FAIL: seeded hit not reported at lite/worker-agent.md:${seeded_line}" >&2
     printf '%s\n' "$out" >&2
     exit 1
   fi

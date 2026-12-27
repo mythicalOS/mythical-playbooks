@@ -48,7 +48,9 @@ defs_file=$(mktemp)
 trap 'rm -f "$defs_file"' EXIT
 # Haystack = playbook corpus ONLY (no mythical-skills fold — see above). Namespaced anchors are verified
 # per-skill at the end.
-cat $files | sed 's/§"[^"]*"//g' > "$defs_file"
+# Sections that moved out of the shipped files still count as defined: the archived full playbooks and
+# the framework page hold them.
+cat $files archive/full/*.md docs/framework.md | sed 's/§"[^"]*"//g' > "$defs_file"
 
 fail=0
 for f in $files; do

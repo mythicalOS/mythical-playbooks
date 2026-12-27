@@ -31,7 +31,7 @@ Invoke with the Skill tool by exact id; this list is exhaustive — no other ski
 - `mythical:code-review-response` — on receiving review findings.
 - `mythical:implementation-planning` — a large multi-step dispatch.
 - `mythical:worktree-management` — worktree-based dispatch.
-- `mythical:branch-lifecycle` — branch create / name / publish / report; its §"Reviewer-gate input prep (pre-handoff)" before handing a branch to the gate chain.
+- `mythical:branch-lifecycle` — branch create / name / publish / report; `mythical:branch-lifecycle` §"Reviewer-gate input prep (pre-handoff)" before handing a branch to the gate chain.
 - `mythical:test-driven-development` — any feature or bugfix implementation; test first.
 - `mythical:root-cause-analysis` — a bug, test failure, or unexpected behaviour; root cause before fix.
 
