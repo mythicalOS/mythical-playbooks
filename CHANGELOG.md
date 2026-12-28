@@ -7,7 +7,7 @@ either variant can read what an upgrade brings. The format follows
 [Keep a Changelog](https://keepachangelog.com/) conventions, trimmed to what a
 content set needs.
 
-## v0.2.18 — YYYY-MM-DD
+## v0.2.18 — 2026-12-28
 
 **BROKKR runs the review that decides.** Once a close-out names a commit and
 that commit is published, BROKKR reviews it itself, and that review decides the
